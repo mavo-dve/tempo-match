@@ -7,7 +7,7 @@
   <meta name="description" content="Trova brani con lo stesso BPM di una canzone e salvali in una playlist Spotify.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <main class="wrap">
@@ -19,6 +19,8 @@
       </div>
     </header>
 
+    <div class="layout">
+    <div class="col col-left">
     <section class="card">
       <label for="q" class="label">1 · Brano di partenza</label>
       <div class="live" id="live" hidden>
@@ -61,7 +63,9 @@
       </div>
       <button id="go" class="btn primary" type="button">Trova brani</button>
     </section>
+    </div>
 
+    <div class="col col-right">
     <section class="card" id="results-card" hidden>
       <div class="results-head">
         <span class="label">3 · Risultati <span id="count" class="muted"></span></span>
@@ -72,19 +76,32 @@
       <ol id="results" class="results"></ol>
     </section>
 
+    <!-- Solo desktop: riempie la colonna destra finché non ci sono risultati -->
+    <section class="card empty" id="results-empty" aria-hidden="true">
+      <div class="empty-pulse"></div>
+      <h2>I risultati appariranno qui</h2>
+      <ol class="empty-steps">
+        <li>Scegli un brano, o segui quello che ascolti su Spotify</li>
+        <li>Regola BPM, tolleranza e artisti</li>
+        <li>Premi <strong>Trova brani</strong>: ascolta, metti in coda, salva la playlist</li>
+      </ol>
+    </section>
+    </div>
+    </div>
+
     <footer class="foot">
       BPM e anteprime da <a href="https://developers.deezer.com/api" target="_blank" rel="noopener">Deezer API</a> ·
       playlist con <a href="https://developer.spotify.com/documentation/web-api" target="_blank" rel="noopener">Spotify Web API</a>.
       Nessun server: tutto gira nel tuo browser.
     </footer>
     <footer class="credits">
-      © <span id="year">2026</span> Tempo Match build by
+      © <span id="year">2026</span> Tempo Match built by
       <a href="https://www.mattiavolpentesta.it" target="_blank" rel="noopener">Mattia Volpentesta</a>
     </footer>
   </main>
 
   <audio id="player" preload="none"></audio>
-  <script src="config.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="config.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

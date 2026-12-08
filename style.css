@@ -153,6 +153,55 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .credits a { color: var(--text); font-weight: 600; text-decoration: none; }
 .credits a:hover { color: var(--accent-2); }
 
+/* Stato vuoto della colonna risultati: solo su desktop */
+.empty { display: none; }
+.empty h2 { margin: 18px 0 14px; font-size: 20px; letter-spacing: -0.01em; }
+.empty-pulse {
+  width: 64px; height: 64px; border-radius: 50%; margin: 0 auto;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); opacity: .9;
+  animation: beat var(--beat, 0.5s) ease-out infinite;
+}
+.empty-steps { text-align: left; color: var(--muted); margin: 0 auto; padding-left: 20px; max-width: 380px; line-height: 1.9; }
+.empty-steps strong { color: var(--text); }
+
+/* Desktop: due colonne, controlli a sinistra e risultati a destra */
+@media (min-width: 1000px) {
+  /* La pagina occupa esattamente la finestra: niente scroll, scorrono solo le colonne */
+  .wrap {
+    max-width: 1280px; padding: 24px 32px 16px;
+    height: max(100vh, 620px); display: flex; flex-direction: column;
+  }
+  .hero { margin-bottom: 20px; flex: none; }
+  .hero h1 { font-size: 34px; }
+  .pulse { width: 46px; height: 46px; }
+  .layout {
+    flex: 1; min-height: 0;
+    display: grid; grid-template-columns: minmax(360px, 5fr) minmax(0, 7fr); gap: 20px;
+  }
+  .col { min-height: 0; }
+  .col .card { margin-bottom: 16px; }
+  .col .card:last-child { margin-bottom: 0; }
+  .col-left { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .col-right { display: flex; flex-direction: column; }
+  /* "Trova brani" sempre visibile in fondo alla colonna sinistra, anche su schermi bassi */
+  #go { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 -14px 18px 4px var(--card); }
+
+  #results-card { display: flex; flex-direction: column; flex: 1; min-height: 0; margin-bottom: 0; }
+  #results-card[hidden] { display: none; }
+  #results-card .results {
+    flex: 1; min-height: 0; overflow-y: auto; margin-right: -8px; padding-right: 8px;
+    scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+  }
+
+  #results-card[hidden] ~ .empty {
+    display: flex; flex-direction: column; justify-content: center; text-align: center;
+    flex: 1; margin-bottom: 0; border-style: dashed; background: transparent;
+  }
+
+  .foot { margin-top: 14px; flex: none; }
+  .credits { margin-top: 10px; padding-top: 10px; flex: none; }
+}
+
 @media (max-width: 560px) {
   .hero h1 { font-size: 30px; }
   .pulse { width: 42px; height: 42px; }
