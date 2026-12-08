@@ -6,6 +6,15 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const CLIENT_ID = (window.TEMPO_CONFIG && window.TEMPO_CONFIG.spotifyClientId) || '';
 const REDIRECT_URI = location.origin + location.pathname;
+const INVITE = (window.TEMPO_CONFIG && window.TEMPO_CONFIG.inviteContact) || '';
+
+// Link di ricerca: funziona per tutti, senza login né API.
+const spotifySearchUrl = (t) =>
+  'https://open.spotify.com/search/' + encodeURIComponent(`${t.artist.name} ${t.title_short || t.title}`);
+
+// In modalità sviluppo Spotify risponde 403 a chi non è in "User Management".
+// Lo distinguiamo dal 403 "Premium required" della coda guardando il messaggio.
+const isNotInvited = (e) => !!e && e.status === 403 && /not be registered|not registered|developer\.spotify\.com/i.test(e.body || '');
 
 const state = { seed: null, matches: [], running: false, spotifyUris: new Map() };
 
@@ -352,7 +361,7 @@ function renderResults() {
       <img class="cover" src="${esc(t.album.cover_small)}" alt="">
       <div class="meta"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist.name)}</div></div>
       <div class="tempo"><b>${Math.round(t.bpm)}</b>${tag ? `<span class="tag">${tag}</span>` : ''}<span class="d">${d < 0.5 ? 'stesso tempo' : '±' + d.toFixed(1)}</span></div>
-      <div class="links">${sp ? `<a href="${esc(sp.url)}" target="_blank" rel="noopener">Spotify</a>` : ''}<a href="${esc(t.link)}" target="_blank" rel="noopener">Deezer</a></div>
+      <div class="links"><a class="sp" href="${esc(sp ? sp.url : spotifySearchUrl(t))}" target="_blank" rel="noopener" title="${sp ? 'Apri il brano su Spotify' : 'Cerca il brano su Spotify'}">Spotify</a><a class="dz" href="${esc(t.link)}" target="_blank" rel="noopener">Deezer</a></div>
     </li>`;
   }).join('');
   $('results').querySelectorAll('.play[data-id]').forEach((b) => b.addEventListener('click', () => togglePreview(b)));
@@ -418,6 +427,7 @@ async function handleSpotifyCallback() {
   });
   if (!r.ok) { console.error('token', await r.text()); return; }
   storeToken(await r.json());
+  sessionStorage.removeItem('sp_denied'); // magari nel frattempo è stato abilitato: riproviamo
 }
 
 function storeToken(tok, prevRefresh) {
@@ -533,8 +543,9 @@ async function saveToSpotify(btn) {
       <a class="btn green small" href="${esc(pl.external_urls.spotify)}" target="_blank" rel="noopener">Apri playlist</a>`;
   } catch (e) {
     console.error(e, e.body);
+    if (isNotInvited(e)) { handleNotInvited(); return; }
     btn.disabled = false;
-    btn.textContent = e.status === 403 ? 'Accesso negato (utente non abilitato nell’app?)' : 'Errore, riprova';
+    btn.textContent = 'Errore, riprova';
   }
 }
 
@@ -568,6 +579,31 @@ function renderLive() {
   $('follow').textContent = live.on ? 'Smetti di seguire' : (isLoggedIn() ? 'Segui Spotify' : 'Collega e segui Spotify');
   $('follow').classList.toggle('on', live.on);
   $('autoq-row').hidden = !live.on;
+  renderInvite();
+}
+
+function renderInvite() {
+  const el = $('invite');
+  const denied = !!sessionStorage.getItem('sp_denied');
+  const link = INVITE ? ` <a href="${esc(INVITE)}" target="_blank" rel="noopener">Chiedi l’accesso</a>` : '';
+  if (denied) {
+    el.innerHTML = `Il tuo account Spotify non è ancora abilitato: la parte Spotify è su invito.${link}
+      Puoi comunque cercare, ascoltare le anteprime e aprire i brani su Spotify.`;
+  } else {
+    el.innerHTML = `Login Spotify in beta su invito.${link}`;
+  }
+  el.hidden = !CLIENT_ID || (!denied && isLoggedIn());
+}
+
+// Login riuscito ma utente non in "User Management": usciamo con un messaggio chiaro.
+function handleNotInvited() {
+  sessionStorage.setItem('sp_denied', '1');
+  sessionStorage.removeItem('sp_token');
+  if (live.on) stopFollow('');
+  $('live-status').textContent = '';
+  renderLive();
+  refilter();
+  renderSpotifyBox();
 }
 
 $('follow').addEventListener('click', () => {
@@ -614,8 +650,9 @@ async function poll() {
     followTrack(it); // non aspettiamo: la ricerca dura qualche secondo e il polling deve continuare
   } catch (e) {
     console.error(e, e.body);
-    if (e.status === 401) stopFollow('Login Spotify scaduto: ricollegati.');
-    else if (e.status === 403) stopFollow('Spotify ha negato l’accesso: il tuo utente è abilitato nella dashboard dell’app?');
+    if (isNotInvited(e)) handleNotInvited();
+    else if (e.status === 401) stopFollow('Login Spotify scaduto: ricollegati.');
+    else if (e.status === 403) stopFollow('Spotify ha negato l’accesso.');
     else setNote('Spotify non risponde, riprovo…');
   } finally {
     polling = false;
@@ -672,6 +709,7 @@ async function queueTrack(t, btn) {
     return true;
   } catch (e) {
     console.error(e, e.body);
+    if (isNotInvited(e)) { handleNotInvited(); return false; }
     const msg = e.notFound ? `“${t.title}” non è su Spotify.`
       : e.status === 403 ? 'Per mettere in coda serve Spotify Premium.'
       : e.status === 404 ? 'Nessun dispositivo Spotify attivo: fai partire la musica e riprova.'

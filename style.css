@@ -141,6 +141,9 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .links { flex: none; display: flex; gap: 6px; font-size: 12px; }
 .links a { text-decoration: none; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
 .links a:hover { color: var(--text); }
+.links a.sp { color: #1ed760; border-color: rgba(30, 215, 96, .35); }
+.invite { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.invite a { color: #1ed760; }
 
 .foot { color: var(--muted); font-size: 13px; text-align: center; margin-top: 28px; }
 
@@ -148,5 +151,5 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   .hero h1 { font-size: 30px; }
   .pulse { width: 42px; height: 42px; }
   .controls { grid-template-columns: 1fr; }
-  .links { display: none; }
+  .links .dz { display: none; }
 }

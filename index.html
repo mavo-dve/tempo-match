@@ -7,7 +7,7 @@
   <meta name="description" content="Trova brani con lo stesso BPM di una canzone e salvali in una playlist Spotify.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <main class="wrap">
@@ -25,6 +25,7 @@
         <button class="btn green small" id="follow" type="button">Segui Spotify</button>
         <label class="check" id="autoq-row" hidden><input id="autoq" type="checkbox"> Auto-DJ: metti in coda il brano più vicino</label>
         <p class="live-status" id="live-status">Usa il brano che stai ascoltando su Spotify, oppure cercane uno qui sotto.</p>
+        <p class="invite" id="invite" hidden></p>
       </div>
       <div class="search">
         <input id="q" type="search" placeholder="Es. Daft Punk Get Lucky" autocomplete="off">
@@ -79,7 +80,7 @@
   </main>
 
   <audio id="player" preload="none"></audio>
-  <script src="config.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="config.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

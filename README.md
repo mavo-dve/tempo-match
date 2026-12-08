@@ -37,7 +37,7 @@ Ricerca, BPM e anteprime funzionano anche senza configurare Spotify.
 3. Copia il **Client ID** in `config.js`. Non serve un client secret: con PKCE non si usa.
 4. In *User Management* aggiungi l'email Spotify di chi deve poter salvare playlist.
 
-> Le app Spotify in *development mode* funzionano solo per gli utenti aggiunti a mano (pochi posti). Per una demo pubblica va bene così: chiunque può cercare e ascoltare, e solo gli utenti abilitati salvano su Spotify.
+> Le app Spotify in *development mode* funzionano solo per gli utenti aggiunti a mano (pochi posti). Per una demo pubblica va bene così: chiunque può cercare, ascoltare le anteprime e aprire i brani su Spotify (link di ricerca, senza login). Solo gli utenti abilitati salvano playlist, usano "Segui Spotify" e la coda. Chi non è abilitato vede un messaggio "beta su invito". Con `inviteContact` in `config.js` puoi aggiungere un link per chiedere l'accesso.
 
 ## Pubblicazione su GitHub Pages
 
