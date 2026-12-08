@@ -770,3 +770,10 @@ function restoreSession() {
     if (isLoggedIn()) startFollow();
   }
 })();
+
+/* ---------- footer: anno corrente ---------- */
+function updateYear() {
+  const el = document.getElementById('year');
+  if (el) el.textContent = new Date().getFullYear();
+}
+updateYear();

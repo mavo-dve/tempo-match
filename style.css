@@ -146,6 +146,12 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .invite a { color: #1ed760; }
 
 .foot { color: var(--muted); font-size: 13px; text-align: center; margin-top: 28px; }
+.credits {
+  color: var(--muted); font-size: 13px; text-align: center;
+  margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line);
+}
+.credits a { color: var(--text); font-weight: 600; text-decoration: none; }
+.credits a:hover { color: var(--accent-2); }
 
 @media (max-width: 560px) {
   .hero h1 { font-size: 30px; }
