@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tempo Match</title>
+  <meta name="description" content="Trova brani con lo stesso BPM di una canzone e salvali in una playlist Spotify.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="pulse" id="pulse" aria-hidden="true"></div>
+      <div>
+        <h1>Tempo Match</h1>
+        <p class="sub">Scegli un brano: trovo musica con lo stesso BPM, tra artisti simili, e la salvo in una playlist Spotify.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <label for="q" class="label">1 · Brano di partenza</label>
+      <div class="live" id="live" hidden>
+        <button class="btn green small" id="follow" type="button">Segui Spotify</button>
+        <label class="check" id="autoq-row" hidden><input id="autoq" type="checkbox"> Auto-DJ: metti in coda il brano più vicino</label>
+        <p class="live-status" id="live-status">Usa il brano che stai ascoltando su Spotify, oppure cercane uno qui sotto.</p>
+      </div>
+      <div class="search">
+        <input id="q" type="search" placeholder="Es. Daft Punk Get Lucky" autocomplete="off">
+        <ul id="suggestions" class="suggestions" hidden></ul>
+      </div>
+      <div id="seed" class="seed" hidden></div>
+    </section>
+
+    <section class="card" id="controls" hidden>
+      <span class="label">2 · Tempo</span>
+      <div class="controls">
+        <div class="field">
+          <label for="bpm">BPM obiettivo</label>
+          <div class="bpm-row">
+            <input id="bpm" type="number" min="40" max="220" step="1">
+            <button id="tap" class="btn ghost" type="button" title="Tocca a ritmo per misurare il BPM">Tap</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="tol">Tolleranza: <strong id="tolv">±4</strong> BPM</label>
+          <input id="tol" type="range" min="1" max="12" value="4">
+        </div>
+        <label class="check"><input id="half" type="checkbox" checked> Includi mezzo / doppio tempo</label>
+        <div class="field wide">
+          <label for="artist-q">Artisti in cui cercare <span class="muted">· opzionale, se vuoto uso gli artisti simili al brano</span></label>
+          <div class="search">
+            <input id="artist-q" type="search" placeholder="Aggiungi un artista, es. Kavinsky" autocomplete="off">
+            <ul id="artist-sugg" class="suggestions" hidden></ul>
+          </div>
+          <div class="chips" id="chips"></div>
+          <label class="check" id="also-related-row" hidden><input id="also-related" type="checkbox"> Includi anche gli artisti simili al brano</label>
+        </div>
+      </div>
+      <button id="go" class="btn primary" type="button">Trova brani</button>
+    </section>
+
+    <section class="card" id="results-card" hidden>
+      <div class="results-head">
+        <span class="label">3 · Risultati <span id="count" class="muted"></span></span>
+        <div class="spotify" id="spotify-box"></div>
+      </div>
+      <div class="progress" id="progress" hidden><div id="bar"></div></div>
+      <p id="status" class="muted"></p>
+      <ol id="results" class="results"></ol>
+    </section>
+
+    <footer class="foot">
+      BPM e anteprime da <a href="https://developers.deezer.com/api" target="_blank" rel="noopener">Deezer API</a> ·
+      playlist con <a href="https://developer.spotify.com/documentation/web-api" target="_blank" rel="noopener">Spotify Web API</a>.
+      Nessun server: tutto gira nel tuo browser.
+    </footer>
+  </main>
+
+  <audio id="player" preload="none"></audio>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
